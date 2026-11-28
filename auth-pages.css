@@ -10,6 +10,8 @@
     --success: #10B981;
     --field: #0A0E27;
     --field-border: rgba(255,255,255,0.12);
+    --money: #FFFFFF;
+    --ship: linear-gradient(90deg, #3B82F6, #4ADE80);
 }
 @media (prefers-color-scheme: light) {
     :root {
@@ -21,6 +23,8 @@
         --error: #B91C1C;
         --field: #FFFFFF;
         --field-border: rgba(0,0,0,0.25);
+        --money: #0F172A;
+        --ship: linear-gradient(90deg, #1E63D6, #34C759);
     }
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,15 +44,36 @@ body {
     max-width: 400px;
     width: 100%;
 }
-h1 {
+/* The logo: the mark and the wordmark, "Money" in the text colour and "Ship"
+   in the brand gradient (shared/design/brand.md in tally-native). */
+.lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
     font-size: 28px;
     font-weight: 700;
-    text-align: center;
-    margin-bottom: 24px;
-    background: linear-gradient(135deg, #1E63D6, #34C759);
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+.lockup img { width: 40px; height: 40px; display: block; }
+.lockup .money { color: var(--money); }
+.lockup .ship {
+    background: var(--ship);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+/* Pixel art only where the user has won something: the ship in orbit shows on
+   "Email confirmed" (auth-page.js), never on a form or an error. */
+.orbit { display: block; margin: 0 auto 20px; width: 200px; }
+.orbit img {
+    display: block;
+    width: 200px;
+    height: 124px;
+    border-radius: 12px;
+    image-rendering: pixelated;
 }
 .card {
     background: var(--surface);
@@ -112,7 +137,7 @@ input:focus-visible {
     padding: 14px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #1E63D6, #34C759);
+    background: #1E63D6;
     color: white;
     font-size: 16px;
     font-weight: 600;
