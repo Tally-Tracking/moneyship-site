@@ -40,6 +40,12 @@ function show(key) {
   text.hidden = !outcome.text;
   text.className = outcome.isError ? 'text error' : 'text';
   el('form').hidden = !outcome.showForm;
+  // The one win on these pages: the account is ready. Inserted now, never
+  // before, so the picture plays from the moment it shows.
+  const orbit = el('orbit-template');
+  if (key === 'confirmed' && orbit && !document.querySelector('.orbit')) {
+    el('title').before(orbit.content.cloneNode(true));
+  }
   if (outcome.showForm) el('password').focus();
   else el('title').focus();
 }

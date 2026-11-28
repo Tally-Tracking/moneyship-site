@@ -18,7 +18,23 @@
       (auth-link.js), so a link sent to the wrong page still works.
     -->
     <main class="container">
-        <h1>MoneyShip</h1>
+        <h1 class="lockup">
+            <picture>
+                <source srcset="images/moneyship-mark.svg" media="(prefers-color-scheme: light)">
+                <img src="images/moneyship-mark-dark.svg" alt="">
+            </picture>
+            <span><span class="money">Money</span><span class="ship">Ship</span></span>
+        </h1>
+        <!-- Shown only on "Email confirmed" (auth-page.js), so the picture loads and
+             plays once from then. Made by tools/orbit-gif.py from the app's own sprites. -->
+        <template id="orbit-template">
+            <picture class="orbit">
+                <source srcset="images/orbit-light-still.gif" media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)">
+                <source srcset="images/orbit-dark-still.gif" media="(prefers-reduced-motion: reduce)">
+                <source srcset="images/orbit-light.gif" media="(prefers-color-scheme: light)">
+                <img src="images/orbit-dark.gif" alt="" width="200" height="124">
+            </picture>
+        </template>
         <div class="card">
             <p id="loading" class="loading" role="status">Checking your link...</p>
             <h2 id="title" tabindex="-1" hidden></h2>
