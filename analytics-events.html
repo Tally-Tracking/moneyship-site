@@ -23,7 +23,7 @@
 
         <main>
             <h1>Analytics events</h1>
-            <p class="muted">Last updated: 28 November 2026</p>
+            <p class="muted">Last updated: 1 January 2027</p>
             <p class="lead">This is the full list of usage events the MoneyShip app sends to its analytics provider, PostHog (EU Cloud, Frankfurt), while analytics is on. Our <a href="privacy.html">privacy policy</a> links here, and we update this page whenever an event is added, removed or changed. MoneyShip was previously called Tally.</p>
 
             <h2>What we collect</h2>
@@ -51,7 +51,8 @@
                 <li><strong>A random ID:</strong> on first launch the app creates a random ID and keeps it in your phone's secure storage (the iPhone's Keychain, Android's encrypted storage). Events carry it. It isn't your email, your name or your phone's advertising ID.</li>
                 <li><strong>If you sign in:</strong> the random ID is linked to your MoneyShip account ID, a random code, never your email address, so one person on two phones counts as one.</li>
                 <li><strong>If you sign out:</strong> new events carry the random ID again and aren't linked to your account until you sign in.</li>
-                <li><strong>If you delete your data</strong> (Delete Account &amp; All Data, or Clear Local Data): the app forgets the random ID and makes a new one, so nothing sent afterwards is linked to the deleted data or your account.</li>
+                <li><strong>If you delete your account, or the data on a phone that's signed out</strong> (Delete my account, or Delete data on this phone): the app forgets the random ID and makes a new one, so nothing sent afterwards is linked to the deleted data or your account.</li>
+                <li><strong>If you delete your data but keep your account</strong> (Delete my data): you stay signed in, so the app keeps the same random ID.</li>
             </ul>
 
             <h2>How long we keep them</h2>
@@ -99,9 +100,13 @@
                 <thead><tr><th>Event</th><th>When it's sent</th><th>What it carries</th></tr></thead>
                 <tbody>
                     <tr><td><code>debt_added</code></td><td>A debt is saved</td><td>How it was added: by hand, or during the app's first-time setup (one event for each debt added there)</td></tr>
-                    <tr><td><code>debt_payment_logged</code></td><td>A payment is recorded on a debt: by you on the payment screen, with Plan's one-tap "Paid", with a reminder's "Mark as paid", or by auto-pay</td><td>How it was recorded (the payment screen, Plan, a reminder or auto-pay); the payment's share of the balance, as a range (under 5%, 5 to 25%, 25 to 50%, 50 to 99%, or all of it); whether it crossed 25, 50, 75 or 100% paid off</td></tr>
+                    <tr><td><code>debt_payment_logged</code></td><td>A payment is recorded on a debt: by you on the payment screen, with Plan's one-tap "Paid", with a reminder's "Mark as paid", when you say a payment you'd planned was made, or by auto-pay</td><td>How it was recorded (the payment screen, Plan, a reminder, a payment you had planned, or auto-pay); the payment's share of the balance, as a range (under 5%, 5 to 25%, 25 to 50%, 50 to 99%, or all of it); whether it crossed 25, 50, 75 or 100% paid off</td></tr>
                     <tr><td><code>debt_payment_undone</code></td><td>You take a payment back with Undo, on Plan or on the reminder's "recorded" notification</td><td>Where it was undone (Plan or the reminder). Never an amount or the debt's name</td></tr>
-                    <tr><td><code>debt_strategy_changed</code></td><td>You switch between snowball and avalanche</td><td>Which one you switched from and to</td></tr>
+                    <tr><td><code>debt_strategy_changed</code></td><td>You change the order your debts are paid in: avalanche, snowball or your own order</td><td>Which one you switched from and to</td></tr>
+                    <tr><td><code>debt_order_changed</code></td><td>You leave the Your plan screen after moving debts in your own order</td><td>Nothing else. Never which debts or their order</td></tr>
+                    <tr><td><code>planned_payment_added</code></td><td>You save a one-off payment you're planning</td><td>Whether it goes to your plan's next debt or to one you chose. Never the amount, the date or which debt</td></tr>
+                    <tr><td><code>payment_change_added</code></td><td>You save a change to a payment for chosen months</td><td>Whether it lasts one month, several months or has no end. Never the amount, the months or which debt</td></tr>
+                    <tr><td><code>debt_free_date_checked</code></td><td>Pick a debt-free date shows you a result, once each time you open it</td><td>Nothing else. Never the month or the figure</td></tr>
                     <tr><td><code>debt_budget_set</code></td><td>You save the monthly money for your debts, on its own screen or during the app's first-time setup</td><td>How you worked it out (one number, one outgoings figure, or the cost lines); whether it's per month, week, fortnight or four weeks; whether you said your outgoings include your debt payments. Never the amount, and never whether it covers your payments</td></tr>
                     <tr><td><code>student_loan_inclusion_changed</code></td><td>You turn "Count my student loan in my debt-free date" on or off</td><td>Whether the loan is now counted (yes or no). Never its balance, plan or dates</td></tr>
                     <tr><td><code>first_month_card_closed</code></td><td>You close Plan's "Your first month" card</td><td>How many of its rows were ticked (0 to 3)</td></tr>
@@ -127,7 +132,7 @@
             <div class="table-wrap"><table>
                 <thead><tr><th>Event</th><th>When it's sent</th><th>What it carries</th></tr></thead>
                 <tbody>
-                    <tr><td><code>trophy_room_opened</code></td><td>The Trophy Room opens</td><td>Where it was opened from (for now, the "View Trophy Room" button after you clear a debt); how many trophies are on show, as a range (0, 1, 2 to 4, 5 to 9, or 10 or more)</td></tr>
+                    <tr><td><code>trophy_room_opened</code></td><td>The Trophy Room opens</td><td>Where it was opened from (the "View Trophy Room" button after you clear a debt, Plan's trophy shelf, or the Trophy Room row in Tools); how many trophies are on show, as a range (0, 1, 2 to 4, 5 to 9, or 10 or more)</td></tr>
                     <tr><td><code>trophy_viewed</code></td><td>You open a trophy in the room</td><td>Whether you'd pinned it to one of the room's three slots</td></tr>
                     <tr><td><code>trophy_pinned</code>, <code>trophy_unpinned</code></td><td>You pin a trophy to one of the room's three slots, or take it off</td><td>Which slot (1, 2 or 3)</td></tr>
                     <tr><td><code>trophy_hidden</code>, <code>trophy_unhidden</code></td><td>You hide a trophy, or show it again</td><td>Nothing else</td></tr>
